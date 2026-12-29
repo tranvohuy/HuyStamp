@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="referrer" content="no-referrer">
+<title>HuyStamp · Page activity</title>
+<style>
+*{box-sizing:border-box}
+body{font:15px/1.55 "Segoe UI",Arial,sans-serif;margin:0;color:#14223e;background:#edf2f9;display:flex;height:100dvh;flex-direction:column}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header,footer{padding:12px clamp(14px,4vw,56px);background:white}
+header strong{font-size:21px;letter-spacing:-.7px}strong span{color:#275be5}
+small,footer,p{color:#52617d}footer{font-size:13px}h1{font-size:24px;letter-spacing:-.6px;margin:0}
+main{flex:1;min-height:0;display:grid;place-items:center;overflow:auto;padding:16px}
+section{background:white;border-radius:18px;width:min(420px,100%);padding:clamp(20px,4vw,32px);box-shadow:0 9px 34px #00356312}
+button,input{padding:11px 13px;border-radius:9px;font:inherit;border:1px solid #bfcde6;background:white;color:inherit}
+button{font-weight:600;color:#275be5;cursor:pointer;font-size:14px}button:disabled{opacity:.5}
+section input,section button{width:100%;margin:6px 0}
+#requestView,#googleSignIn{font-size:16px;padding:13px;background:#275be5;border-color:#275be5;color:white}
+nav input{width:72px;text-align:center;padding:7px}nav button{padding:8px 12px}
+[hidden]{display:none!important}#error,#problem{color:#a62a29;margin:6px 0}
+#sheet{max-height:100%;max-width:100%;min-height:0;min-width:0;object-fit:contain;user-select:none;box-shadow:0 4px 18px #14223e14;background:white;cursor:zoom-in}
+main.large{display:block;text-align:center}main.large #sheet{max-height:none;max-width:none;cursor:zoom-out}
+@media print{body{display:none}}
+.infoLinks{margin-left:auto}
+.infoLinks button{font-size:14px;padding:8px 12px}
+@media(max-width:410px){.infoLinks button{font-size:13px;padding:7px 8px}#badge{font-size:11px}}
+@media(max-width:355px){#badge{display:none}}
+#waiting{background:#edf3ff;padding:12px;border-radius:10px}
+#waiting p{margin:0 0 8px}
+#gate small{display:block;font-size:13px;margin:6px 0 14px}
+#watermarkNotice{font-size:13px;margin:8px 0}
+#gate h1{line-height:1.2}
+#viewRequest{text-align:left;overflow-wrap:anywhere}
+#viewRequest p{margin:10px 0}
+#upgradeHelp{width:auto;padding:6px 0;margin:8px auto 0;border:0}
+#nav{order:2}
+#badge{margin-right:auto}
+@media(max-width:610px){header{gap:6px}#nav{width:100%;gap:4px}#nav input{width:56px}#nav button{padding:8px}}
+@media(max-width:460px){#nav #downloadPdf{flex-grow:1}}
+/* GUIDE STYLES */
+</style></head>
+<body>
+<header><strong><span>Huy</span>Stamp</strong><small id="badge">Private preview</small>
+<div class="infoLinks">
+  <button id="helpButton" aria-haspopup="dialog">How to use</button>
+  <button id="aboutButton" aria-haspopup="dialog">About</button>
+</div>
+<nav hidden id="nav" aria-label="Page controls">
+<button id="prev" aria-label="Previous page">←</button>
+<label>Page <input id="page" type="number" min="1"> of <span id="total"></span></label>
+<button id="next" aria-label="Next page">→</button>
+<button id="zoom">Enlarge</button>
+<button id="downloadPdf" hidden>Download PDF</button>
+</nav></header>
+<main id="main">
+<section id="gate">
+<div id="signInIntro">
+<h1>Open your private preview</h1>
+<p>Sign in with your personal Gmail account to check access. Viewing does not require access to your Drive or inbox.</p>
+<p id="watermarkNotice">The owner may watermark each preview page with your Gmail address and sign-in time. Screenshots and screen sharing can reveal these details.</p>
+<small>By continuing, you agree to share <strong>your Gmail address</strong> with the app owner. HuyStamp records the time and reason for denied access, and which pages you display for at least one second and when. The PDF owner can see your Gmail address, the time of each download request and whether it was sent, denied or unavailable. The owner can also receive email alerts for sent downloads. Older activity may be saved in the owner’s Google Drive.</small>
+</div>
+<div id="viewRequest" hidden>
+  <h1>Access required</h1>
+  <p id="requestAddress"></p>
+  <p id="requestResult" role="status">You can ask the owner for preview access. HuyStamp will email them your verified Gmail address.</p>
+  <button id="requestView">Request to view</button>
+  <button id="checkAccess">Check access again</button>
+</div>
+<button id="googleSignIn" disabled>Continue with Google</button>
+<div id="waiting" role="status" hidden>
+  <p>Complete Google sign-in in the new tab, then return here. If no tab opened, allow pop-ups and try again.</p>
+  <button id="restart">Restart sign-in</button>
+</div>
+<button id="retry" hidden>Try again</button>
+<div id="error" role="status"></div>
+<button id="upgradeHelp" type="button" aria-haspopup="dialog">How do I become a member?</button>
+</section>
+<p id="loading" hidden role="status">Loading page…</p>
+<canvas id="sheet" role="img" hidden draggable="false" aria-label="PDF page"></canvas>
+</main>
+<footer hidden id="footer"><span id="notice"></span><button id="ask">Request to become Member of HuyStamp</button><span id="problem" role="status"></span></footer>
+<!-- GUIDE -->
+<script>
+const el=id=>document.getElementById(id);
+/* WATERMARK */
+const sheet=el('sheet');
+let viewerMark=null;
+let link,secret,session,key,pages,version=0,current=0,visible=false,timer,reported=false;
+const rpc=(name,...args)=>new Promise((resolve,reject)=>{
+  google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[name](...args);
+});
+function bytes(s){
+  const data=atob(s);
+  const result=new Uint8Array(data.length);
+  for(let i=0;i<data.length;i++) result[i]=data.charCodeAt(i);
+  return result;
+}
+let viewTicket,signIn,checking=false,waiting=false,poll;
+const googleButton=el('googleSignIn');
+async function prepareSignIn() {
+  googleButton.disabled=true;
+  el('retry').hidden=true;
+  try {
+    signIn=await rpc('beginGoogleSignIn',link);
+    googleButton.disabled=false;
+  } catch (_) {
+    el('error').textContent='Couldn’t start Google sign-in. Reopen the link in a browser signed in to your Gmail account.';
+    el('retry').hidden=false;
+  }
+}
+function retrySignIn(message) {
+  clearTimeout(poll);
+  viewTicket=null;
+  el('viewRequest').hidden=true;
+  el('signInIntro').hidden=false;
+  waiting=false;
+  signIn=null;
+  el('error').textContent=message;
+  el('waiting').hidden=true;
+  googleButton.hidden=false;
+  prepareSignIn();
+}
+google.script.url.getLocation(loc=>{
+  const match=/^([a-f0-9-]{36})\.([a-f0-9]{64})$/.exec(loc.hash || '');
+  if(!match){
+    el('error').textContent='This link is incomplete or retired. Ask the owner to send the full link.';
+    googleButton.hidden=true;
+    return;
+  }
+  [,link,secret]=match;
+  prepareSignIn();
+});
+googleButton.onclick=()=>{
+  if (!signIn || waiting) return;
+  if (Date.now()>=signIn.until) return retrySignIn('Sign-in expired. Select Continue with Google again.');
+  waiting=true;
+  googleButton.hidden=true;
+  el('waiting').hidden=false;
+  el('error').textContent='';
+  window.open(signIn.url,'_blank','noopener,noreferrer');
+  poll=setTimeout(checkSignIn,2000);
+};
+el('checkAccess').onclick=()=>retrySignIn('');
+el('requestView').onclick=async()=>{
+  if (!viewTicket) return;
+  const ticket=viewTicket;
+  viewTicket=null;
+  el('requestView').hidden=true;
+  el('checkAccess').disabled=true;
+  el('requestResult').textContent='Submitting your request…';
+  try {
+    await rpc('requestView',ticket);
+    el('requestResult').textContent='Request pending. Once approved, check access again or reopen this link and sign in.';
+  } catch(e) {
+    el('requestResult').textContent=/24 hours/.test(e.message)?'Please wait 24 hours after a rejection before requesting again.':
+      /Too many/.test(e.message)?'Too many requests. Please try again later.':'Request unavailable. Check access again or contact the owner.';
+  } finally {el('checkAccess').disabled=false;}
+};
+el('retry').onclick=()=>retrySignIn('');
+el('restart').onclick=()=>retrySignIn('');
+async function checkSignIn() {
+  if (!waiting || checking) return;
+  const attempt=signIn;
+  clearTimeout(poll);
+  if (Date.now()>=attempt.until) return retrySignIn('Sign-in expired. Please try again.');
+  checking=true;
+  try {
+    const result=await rpc('finishGoogleSignIn',link,attempt.flow,attempt.verifier,'download-history-v1','watermark-v1');
+    if (attempt!==signIn) return;
+    if(result.pending) return;
+    if (result.ticket) {
+      waiting=false;
+      signIn=null;
+      viewTicket=result.ticket;
+      el('waiting').hidden=el('signInIntro').hidden=true;
+      el('requestAddress').textContent='Signed in as '+result.email;
+      el('requestResult').textContent='You can ask the owner for preview access. HuyStamp will email them your verified Gmail address.';
+      el('requestView').hidden=el('viewRequest').hidden=false;
+      el('requestView').focus();
+      return;
+    }
+    key=await crypto.subtle.importKey('raw',Uint8Array.from(secret.match(/../g),s=>parseInt(s,16)),'AES-GCM',false,['decrypt']);
+    if (attempt!==signIn) return;
+    secret=signIn=null;
+    waiting=false;
+    pages=result.pages;
+    viewerMark=result.watermark ? {options:result.watermark,email:result.email} : null;
+    session=result.session;
+    setTimeout(closePreview,Math.max(0,result.until-Date.now()));
+    el('badge').hidden=el('gate').hidden=true;
+    el('nav').hidden=el('footer').hidden=false;
+    el('downloadPdf').hidden=result.canDownload!==true;
+    el('notice').textContent='Page activity and download requests shared with the owner · '+result.email;
+    el('total').textContent=el('page').max=pages;
+    show(1);
+  } catch(e) {
+    if (attempt===signIn) retrySignIn(/Access denied|invited personal Gmail/.test(e.message) ?
+      'Access denied. Open the link in a browser profile signed in only to the invited Gmail account, or ask the owner to check sharing.' :
+      'Couldn’t verify this sign-in. Please try again.');
+  } finally {
+    checking=false;
+    if (waiting) poll=setTimeout(checkSignIn,document.hidden?10000:3500);
+  }
+}
+window.addEventListener('focus',checkSignIn);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden) checkSignIn();});
+function schedule(){
+  clearTimeout(timer);
+  if(!visible || sheet.hidden || !current || reported || document.hidden || el('info').open) return;
+  timer=setTimeout(()=>{
+    if(document.hidden || el('info').open || !visible || sheet.hidden || !current) return;
+    reported=true;
+    rpc('pageDisplayed',link,session,current).catch(closePreview);
+  },1000);
+}
+new IntersectionObserver(entries=>{
+  const entry=entries[entries.length-1];
+  visible=entry.isIntersecting && entry.intersectionRatio>0;
+  schedule();
+}).observe(sheet);
+document.addEventListener('visibilitychange',schedule);
+function clearPage(){
+  clearTimeout(timer);
+  sheet.hidden=true;
+  sheet.width=sheet.height=1;
+  visible=false;
+}
+function closePreview(){
+  version++;
+  clearPage();
+  session=key=null;
+  viewerMark=null;
+  current=0;
+  el('downloadPdf').hidden=el('nav').hidden=el('ask').hidden=true;
+  el('loading').hidden=false;
+  el('loading').textContent='Preview unavailable. Reopen the full link or ask the owner to check your access.';
+}
+window.addEventListener('pagehide',()=>{if(session) closePreview();});
+let checkingSession=false;
+async function refreshSession(){
+  if(!session || document.hidden || checkingSession) return;
+  checkingSession=true;
+  const active=session;
+  try {
+    const result=await rpc('checkViewerSession',link,active);
+    if(session===active) el('downloadPdf').hidden=!result.download;
+  } catch (_) { if(session===active) closePreview(); }
+  finally { checkingSession=false; }
+}
+setInterval(refreshSession,60000);
+document.addEventListener('visibilitychange',refreshSession);
+sheet.oncontextmenu=e=>e.preventDefault();
+async function show(n){
+  if(!session || !Number.isInteger(n)||n<1||n>pages||n===current){el('page').value=current;return;}
+  clearPage();
+  const request=++version;
+  reported=false;
+  current=el('page').value=n;
+  el('loading').hidden=false;
+  el('prev').disabled=n===1;
+  el('next').disabled=n===pages;
+  try {
+    const packet=bytes(await rpc('getPage',link,session,n));
+    if(request!==version) return;
+    const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:packet.slice(0,12),
+      additionalData:new TextEncoder().encode(String(n))},key,packet.slice(12));
+    const jpeg=new Uint8Array(data);
+    if(jpeg[0]!==255 || jpeg[1]!==216 || jpeg[2]!==255) throw Error();
+    const bitmap=await createImageBitmap(new Blob([jpeg],{type:'image/jpeg'}));
+    try {
+      if(request!==version) return;
+      sheet.width=bitmap.width;
+      sheet.height=bitmap.height;
+      const ctx=sheet.getContext('2d');
+      ctx.drawImage(bitmap,0,0);
+      if (viewerMark) drawPreviewWatermark(ctx,viewerMark.options,viewerMark.email);
+    } finally {bitmap.close();}
+    sheet.setAttribute('aria-label','PDF page '+n);
+    el('loading').hidden=true;
+    sheet.hidden=false;
+    el('main').scrollTo(0,0);
+    schedule();
+  } catch (_) {
+    if(request===version) closePreview();
+  }
+}
+async function unseal(encoded,cryptoKey,purpose){
+  const packet=bytes(encoded);
+  const additionalData=new TextEncoder().encode(purpose+':'+link);
+  return crypto.subtle.decrypt({name:'AES-GCM',iv:packet.subarray(0,12),additionalData},cryptoKey,packet.subarray(12));
+}
+el('downloadPdf').onclick=async()=>{
+  const button=el('downloadPdf');
+  if(!session || button.hidden || button.disabled) return;
+  const active=session;
+  button.disabled=true;
+  button.textContent='Preparing…';
+  el('problem').textContent='';
+  try{
+    const {packet,wrapped}=await rpc('getDownload',link,active);
+    if(session!==active) return;
+    const info=JSON.parse(new TextDecoder().decode(await unseal(wrapped,key,'key')));
+    const fileKey=await crypto.subtle.importKey('raw',bytes(info.key),'AES-GCM',false,['decrypt']);
+    const pdf=await unseal(packet,fileKey,'pdf');
+    if(session!==active) return;
+    if(new TextDecoder().decode(new Uint8Array(pdf,0,5))!=='%PDF-') throw Error();
+    const a=document.createElement('a');
+    a.download=(info.name.replace(/[\x00-\x1f\\/:*?"<>|\u202a-\u202e\u2066-\u2069]/g,' ').trim().replace(/\.pdf$/i,'') || 'HuyStamp')+'.pdf';
+    const url=URL.createObjectURL(new Blob([pdf],{type:'application/pdf'}));
+    try {
+      a.href=url;
+      document.body.append(a);
+      a.click();
+    } finally {
+      a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),30000);
+    }
+  } catch(_){
+    if(session===active) el('problem').textContent='Download unavailable. Reopen the link or check with the owner.';
+  } finally {
+    button.disabled=false;
+    button.textContent='Download PDF';
+  }
+};
+el('ask').onclick=async()=>{
+  if(!session || !confirm('Send your signed-in Gmail address to the HuyStamp administrator to request membership?')) return;
+  el('ask').disabled=true;
+  try {
+    await rpc('requestAccess',link,session);
+    el('ask').textContent='Membership request submitted';
+  } catch (_) {
+    el('problem').textContent='Unable to submit your membership request. Contact the administrator.';
+    el('ask').disabled=false;
+  }
+};
+el('prev').onclick=()=>show(current-1);
+el('next').onclick=()=>show(current+1);
+el('page').onchange=e=>show(Number(e.target.value));
+el('zoom').onclick=sheet.onclick=()=>{el('zoom').textContent=el('main').classList.toggle('large')?'Fit page':'Enlarge';};
+document.addEventListener('keydown',e=>{
+  if(el('info').open || !current || e.target.tagName==='INPUT') return;
+  if(e.key==='ArrowRight') show(current+1);
+  if(e.key==='ArrowLeft') show(current-1);
+});
+/* GUIDE LOGIC */
+setupGuide({preview:true,onVisibilityChange:schedule});
+</script>
+</body></html>

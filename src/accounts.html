@@ -1,0 +1,15 @@
+<div id="adminPanel" hidden>
+  <p class="note">Members sign and share their own files. Only you can approve or revoke membership.</p>
+  <div class="cloudHead"><h3>Membership requests</h3><button id="reloadUsers">Refresh</button></div>
+  <p class="note">Check that you recognize the requester before approving. Approval gives the invited Google account a workspace for its own PDFs. Approval leaves access to shared PDFs unchanged.</p>
+  <div id="requests"></div>
+  <h3>Members</h3><div id="approved"></div>
+  <details><summary>Declined and revoked</summary><div id="inactive"></div></details>
+  <div id="storageCard">
+    <div class="cloudHead"><h3>Script storage</h3><button id="refreshStorage">Refresh storage</button></div>
+    <div id="storageUsage" role="status"></div>
+    <progress id="storageBar" aria-label="Script storage used" hidden></progress>
+    <div id="storageGroups"></div>
+    <p class="note" id="storageHint">Estimated size of Script Properties across all workspaces. Drive files and temporary caches are excluded.</p>
+  </div>
+</div>

@@ -1,0 +1,169 @@
+<dialog id="info" aria-label="HuyStamp information">
+  <div class="guideHead">
+    <div id="infoTabs" role="tablist" aria-label="HuyStamp information">
+      <button role="tab" id="howTab" aria-controls="howPanel">How to use</button>
+      <button role="tab" id="aboutTab" aria-controls="aboutPanel">About</button>
+    </div>
+    <button id="guideClose" aria-label="Close">×</button>
+  </div>
+  <div role="tabpanel" id="howPanel" aria-labelledby="howTab">
+    <div id="guideTabs" role="tablist" aria-label="Guide topics">
+      <button role="tab" id="viewTab" aria-controls="viewGuide">View a PDF</button>
+      <button role="tab" id="signTab" aria-controls="signGuide">Sign &amp; share</button>
+      <button role="tab" id="accessTab" aria-controls="accessGuide">Get access</button>
+    </div>
+    <div class="guideBody">
+      <div role="tabpanel" id="viewGuide" aria-labelledby="viewTab" tabindex="0" hidden>
+        <h3>Open a shared PDF</h3>
+        <ol>
+          <li><b>Open the full invitation link.</b> Use your personal Gmail account. If the owner invited a specific address, use that account.</li>
+          <li><b>Review the activity notice.</b> Check what the owner will see. If you agree, select <b>Continue with Google</b>.</li>
+          <li><b>Sign in with Google.</b> In the new tab, allow HuyStamp to see your email address if prompted. Return to the original tab to view the PDF.</li>
+          <li><b>If you need access,</b> select <b>Request to view</b> if offered. The owner receives your verified Gmail address by email. After approval, select <b>Check access again</b> and sign in, or reopen the same link. If there’s no request button, contact the owner.</li>
+          <li><b>Navigate the document.</b> Use the arrows or enter a page number. Tap the page to enlarge it or fit it back on screen.</li>
+          <li><b>Check for a watermark.</b> If the owner enabled it, each page shows your verified Gmail address and may show your sign-in time. Be careful when sharing your screen or taking screenshots.</li>
+          <li><b>Save a copy if allowed.</b> Select <b>Download PDF</b> above the page. If the button is missing, ask the owner to enable downloads for your Gmail address, then reopen the same link. The PDF owner can see your Gmail address, request time and outcome. They may receive an email when HuyStamp sends the PDF.</li>
+        </ol>
+        <details><summary>Having trouble signing in?</summary>
+          <p>Open the full link in a separate browser profile signed in only to the invited Gmail account. Allow pop-ups. If access is denied, ask the owner to check your primary Gmail address and the sharing settings.</p>
+        </details>
+        <button class="guideNext" id="showAccessGuide">Want to sign your own PDFs? →</button>
+      </div>
+      <div role="tabpanel" id="signGuide" aria-labelledby="signTab" tabindex="0" hidden>
+        <h3>Sign your own PDF</h3>
+        <p id="guideRole" class="guideNote" hidden>These steps are for members. Choose <b>Get access</b> to find out how to join HuyStamp.</p>
+        <ol>
+          <li><b>Open a document.</b> Select <b>Choose PDF</b><span data-online> or <b>Google Drive</b></span> for an unsigned, unlocked PDF up to 20 MB. You can also try the sample.</li>
+          <li><b>Place your signature.</b> Draw, type or upload an image. Leave <b>Include timestamp</b> on to add your device’s local time. Select <b>Add to page</b>, then drag and resize the signature.</li>
+          <li><b>Save a copy.</b> Choose <b>Download PDF</b><span data-online> or <b>Save a copy to Drive</b></span> to keep the visible marks. Closing the document clears unsaved changes.</li>
+        </ol>
+        <div data-online>
+          <details><summary>Sign with a digital certificate</summary>
+            <p>Open <b>Signing key</b> in your workspace and enter a name and a passphrase of at least 15 characters. Select <b>Create key in Drive</b>. HuyStamp saves <b>HuyStamp signing key.json</b> in <b>your Google Drive</b>. Keep the file private and remember your passphrase. HuyStamp can’t recover it.</p>
+            <p>If Drive permission is missing, select <b>Allow Drive access</b>. In the new tab, use your approved Google account and review the request to read files in your Drive. Return to the original tab and select <b>Check again</b>. If Google asks you to request access to the script project, close that page without sending. Members never need Editor access. Keep your existing key file private and in place.</p>
+            <p>After placing any visible marks, select <b>Digitally sign PDF</b>. To share your address with anyone who gets this copy, check <b>Include my Gmail address in the signature details</b>. This option is off by default.</p>
+            <p>Enter your passphrase and choose <b>Sign this PDF</b>. In <b>Signed PDF ready</b>, select <b>Download signed PDF</b> or <b>Save signed PDF to Drive</b>. You can also close the dialog. While <b>Digitally signed</b> is visible, <b>Download PDF</b> and Drive saves keep the same digital signature, even without a visible mark. Save or download before closing the document or reloading the tab.</p>
+            <p>To make changes, select <b>Edit PDF</b>. Choose <b>Cancel</b> to keep the digital signature or <b>Edit unsigned copy</b> to remove it from this tab and keep your visible marks. Sign again after editing. Copies already saved stay signed.</p>
+            <p>In a PDF reader, open the signature details and look for <b>Reason</b> or <b>Contact Info</b> to see the included address. Some readers hide these fields. The self-signed certificate doesn’t independently verify your identity or email address.</p>
+          </details>
+          <details><summary>Back up, import or replace your signing key</summary>
+            <p>Open <b>Signing key</b> and find <b>Manage signing key</b>. Choose <b>Download backup</b> to save an encrypted JSON copy. Keep it private and save your passphrase separately.</p>
+            <p>Choose <b>Import from Google Drive</b> to browse files inside HuyStamp. Check <b>Recent</b>, open folders under <b>My Drive</b>, or type the beginning of a file name and select <b>Search</b>. Select a private signing key JSON file you own (up to 12 KB). A file marked <b>In use</b> is already your active key. You can sign with it without importing it again.</p>
+            <p>For a downloaded backup, choose <b>Import from computer</b>. For either source, use the original Google account and passphrase. Select <b>Verify key</b>, check the name, expiration and fingerprint, then confirm.</p>
+            <p>For a different signing identity, choose <b>Create new key</b>, enter a name and new passphrase, then select <b>Review new key</b>. Confirming a replacement archives your previous encrypted key in your Google Drive. Earlier PDFs keep their original signatures.</p>
+          </details>
+          <details><summary>Share a private preview</summary>
+            <p>Save a copy in your Google Drive. In <b>Your files → Share &amp; activity</b>, remove any direct Drive access first. To invite someone directly, enter their primary Gmail address without a plus tag and select <b>Add viewer</b>.</p>
+            <p>To let people ask for access, check <b>Enable view requests</b>. It’s off by default for each PDF. You can now create a link before adding any viewers.</p>
+            <p>Select <b>Create link</b> once. Leave <b>Set expiration</b> unchecked for ongoing access, or choose a local date and time. Use <b>Copy link</b> to send the same link to viewers or people who need to request access. You can return here anytime to copy it again.</p>
+            <p>Viewers start with preview only. While sharing is enabled, select <b>Enable download</b> beside a viewer’s address and confirm. Ask them to reopen the same link. They can save and forward the complete PDF, including metadata and attachments.</p>
+            <p>Select <b>Disable download</b> to block future downloads while keeping preview access. Copies already saved stay with the viewer. Removing someone and inviting them again resets their access to preview only.</p>
+            <p>Keep the encrypted preview and private link file in your Google Drive. Never share the link file itself. When downloads are enabled, keep the encrypted download file too. For members, the administrator receives read access to both encrypted files. For an earlier seven-day link, select <b>Switch to permanent link</b> and send the replacement once. Your viewer list and activity stay in place.</p>
+          </details>
+          <details><summary>Review a request to view a PDF</summary>
+            <p>Open the review link in the email from the administrator’s account, or go to <b>Your files → Share &amp; activity → View requests</b> and select <b>Refresh</b>. Check the PDF name and the requester’s Gmail address.</p>
+            <p>Choose <b>Approve</b> for preview only or <b>Reject</b> to keep access blocked. Confirm your choice. Opening the email link leaves access unchanged. Tell approved viewers to sign in again with the same link. HuyStamp doesn’t email them your decision.</p>
+            <p>Pending requests expire after seven days. After a rejection, the requester can try again in 24 hours. Uncheck <b>Enable view requests</b> to stop requests and discard pending ones. Existing viewers keep their access.</p>
+          </details>
+          <details><summary>Personalize preview watermarks</summary>
+            <p>Open <b>Your files → Share &amp; activity → Preview watermark</b>. It starts off for each PDF. Check <b>Show each viewer’s Gmail address</b> to personalize all preview pages for each signed-in viewer.</p>
+            <p>Edit or clear the label, optionally include the sign-in time in UTC, then choose opacity and placement. Check the live sample and select <b>Save watermark</b>. To turn it off, uncheck the box and save again.</p>
+            <p>The link stays the same. Viewers with an open preview must reopen it for new pages. A watermark can be removed or captured. It leaves the original PDF, signatures and any permitted downloads unchanged.</p>
+          </details>
+          <details><summary>Find saved files and activity archives</summary>
+            <p>Select <b>Your files → Refresh from Drive</b> to see the latest changes.</p>
+            <p>Open your workspace or a PDF’s sharing panel to check for older activity. Select <b>Your files → Check archives</b> to process more files or retry a failed check.</p>
+            <p>Search your Google Drive for <b>HuyStamp activity</b>. For earlier archives, search for <b>activity</b> and the date. Each private JSON file contains the PDF name and older records, including email addresses and times. Keep these files private. Clearing recent history leaves archives in Drive. Delete them there separately.</p>
+            <p>Open HuyStamp regularly. Recent logs are limited and older entries may roll off before archiving if you’re away or Drive is full. Check archives before deleting or transferring a PDF.</p>
+            <p>Superadmins can open <b>Users → Script storage</b> to check estimated use across workspaces.</p>
+          </details>
+          <details><summary>Check activity or remove access</summary>
+            <p>In <b>Your files → Share &amp; activity</b>, select <b>Refresh</b> and expand a viewer’s email to see page times. A display can’t confirm that someone read a page.</p>
+            <p>Under <b>Download history</b>, select <b>Refresh</b>. Expand a Gmail address to see each request in your local time zone. <b>Sent</b> means HuyStamp released the PDF. <b>Denied</b> means access was blocked. <b>Unavailable</b> means HuyStamp couldn’t retrieve the file. A sent request can’t confirm the viewer saved a copy.</p>
+            <p>To get an email for each <b>Sent</b> request, check <b>Email me when someone downloads this PDF</b> under <b>Download history</b>. It’s off by default for each PDF. Uncheck it to stop future alerts. Clearing history leaves the setting unchanged.</p>
+            <p>Counts cover up to 40 recent requests per PDF. Select <b>Clear download history</b> to remove those records. Permissions, other reports and private Drive archives stay in place.</p>
+            <p>Open <b>Denied attempts</b> to check the time, reason and account for a blocked sign-in. Look for <b>Unverified account</b> if Google couldn’t confirm a personal Gmail address. Select <b>Clear denied attempts</b> to erase recent denials separately.</p>
+            <p>Choose <b>Remove</b> for one viewer or <b>Disable sharing</b> for everyone. <b>Enable sharing</b> restores access for the current viewer list with the same link. Viewers sign in again.</p>
+            <p>Choose <b>Edit expiration</b>, set or clear the deadline, then select <b>Save expiration</b>. After expiry, choose a new deadline or leave it unchecked and select <b>Enable sharing</b>.</p>
+            <p>Disable sharing before deleting, replacing or transferring the PDF in Drive. The separate preview and download copies may remain available until the next check. <b>Delete link</b> retires the link permanently, resets download permissions and moves the preview, private link file and any encrypted download copy to your Drive trash.</p>
+          </details>
+          <details><summary>Review shared files in Security</summary>
+            <p>Close the PDF and open <b>Security</b>. Select <b>Check now</b> to check your originals in Drive and review viewer counts, download permissions, expiration and repeated denials. Select <b>Share &amp; activity</b> for individual settings. Use <b>Delete link</b> even if the original is gone.</p>
+            <p>Allow Google to run background checks for your shared PDFs. Checks are scheduled every 15 minutes. After an hour without a successful check, access stops until the original is verified. Viewers need no additional permissions.</p>
+            <p>If the original was unavailable, restore the same private file, check it again and select <b>Enable sharing</b> after reviewing your viewers and download permissions. If the preview is out of date, remove any outside Drive sharing and replace the link. Send the new link to your viewers.</p>
+          </details>
+          <details><summary>Use emergency controls as superadmin</summary>
+            <p>Open <b>Security → Emergency lockdown</b> to pause sharing, downloads and member workspaces and end viewer sessions. You can also operate each control separately. Suspending members pauses the links they manage. A session reset alone lets invited viewers sign in again.</p>
+            <p>Review existing approvals and sharing settings before choosing <b>Resume operations</b>. It lifts all emergency restrictions. Individual suspensions and expiration dates still apply. HuyStamp cannot recall files or pages people already received.</p>
+          </details>
+        </div>
+      </div>
+      <div role="tabpanel" id="accessGuide" aria-labelledby="accessTab" tabindex="0" hidden>
+        <h3>Become a HuyStamp member</h3>
+        <p class="guideNote" id="guideMember">You already have signing access. These steps are for viewers you invite.</p>
+        <ol>
+          <li><b>Open the preview.</b> Select <b>Continue with Google</b> and use the Gmail account the owner invited.</li>
+          <li>Select <b>Request to become Member of HuyStamp</b> below the PDF or in this guide. Confirm to send your signed-in Gmail address to the HuyStamp administrator.</li>
+          <li><b>Wait for approval.</b> The administrator reviews each request. If approved, you’ll receive a workspace link by email.</li>
+          <li><b>Open your workspace.</b> Sign in with the approved Google account and allow HuyStamp to access your Google Drive so you can open PDFs, save copies and share previews.</li>
+        </ol>
+        <button class="guideAction" id="guideAction" hidden></button>
+        <p id="guidePending" class="guideNote" role="status" hidden>Membership request submitted. If approved, you’ll receive a workspace link by email.</p>
+      </div>
+    </div>
+  </div>
+  <div id="aboutPanel" class="guideBody" role="tabpanel" aria-labelledby="aboutTab" tabindex="0" hidden>
+    <h2>About HuyStamp</h2>
+    <p>HuyStamp is a free web app built with Google Apps Script. It lets you sign PDFs and share private previews with people you invite. It’s designed for individuals and small groups of trusted signers. <button type="button" id="showRelease" aria-controls="githubRelease">GitHub and deployment</button></p>
+    <p class="guideNote">Recommended for up to 3 signers per deployment, including the superadmin and members. Performance may slow as usage grows.</p>
+    <p id="offlineNote" class="guideNote" hidden>This standalone copy supports visible signatures, timestamps and downloads. The Google account features below are available in the hosted app.</p>
+    <h3>Roles and access</h3>
+    <div id="roleDiagram" role="img" aria-label="The Superadmin deploys HuyStamp. The Superadmin and Members form a trusted group. Members sign, stamp and share PDFs. Both roles share PDFs with Viewers.">
+      <div class="roleNode">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3.5 5.5V11c0 5.2 3.7 9 8.5 11 4.8-2 8.5-5.8 8.5-11V5.5Z"/><path d="m8 11.5 2.7 2.7 5.5-5.5"/></svg>
+        <strong>Superadmin</strong>
+        <span>Deploys the app</span>
+      </div>
+      <span class="trustLine">Trusted</span>
+      <div class="roleNode members">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5 5 5M3 21l3-11 8-5 3-3 5 5-3 3-5 8Z"/><circle cx="11" cy="13" r="2"/><path d="m3 21 6.6-6.6"/></svg>
+        <strong>Members</strong>
+        <span>Sign, stamp and share PDFs</span>
+      </div>
+      <div class="sharePath">Share PDFs</div>
+      <div class="roleNode viewers">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5 4.5 12 4.5 22.5 12 22.5 12 19 19.5 12 19.5 1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.3"/></svg>
+        <strong>Viewers</strong>
+        <span>View shared PDFs</span>
+      </div>
+    </div>
+    <dl>
+      <dt>Superadmin</dt>
+      <dd>Runs this installation, signs and shares PDFs, reviews membership requests, revokes membership and monitors storage.</dd>
+      <dt>Member</dt>
+      <dd>Signs and shares their own PDFs, manages invitations and reviews activity on those files. Membership requires approval, access to the member’s Google Drive and permission to schedule checks on their shared originals.</dd>
+      <dt>Viewer</dt>
+      <dd>Signs in with a personal Gmail account and needs an invitation or approval to view a PDF. Access is view-only by default. Only the PDF owner can enable downloads for a specific viewer. Requesting or receiving membership leaves these permissions unchanged.</dd>
+    </dl>
+    <h3>Available now</h3>
+    <p>You can draw, type or upload a signature, place it with a timestamp anywhere on a page, and digitally sign with a self-signed certificate. Each saved PDF in your Google Drive can have one reusable preview link. You choose who can open it and whether it expires.</p>
+    <h3>What the owner can see</h3>
+    <p>The PDF owner sees your verified Gmail address and when you display a page for at least one second. Download history shows the time and outcome of each verified request and recent counts by Gmail address. HuyStamp can’t confirm a file was saved. Blocked sign-ins show the time, reason and verified address when available. Older activity may be archived in the owner’s Drive. A page display doesn’t prove someone read it.</p>
+    <p>Viewing requires no access to the viewer’s Drive or inbox. Anyone who sees a page can capture it. Viewers with download permission can keep a full copy of the PDF.</p>
+    <div role="region" aria-labelledby="privacyHeading">
+      <h3 id="privacyHeading">Data storage and privacy</h3>
+      <p><b>Preview watermarks.</b> If enabled, your browser draws your verified Gmail address on every preview page, optionally with the UTC sign-in time and a label. Screenshots and screen sharing may reveal these details. HuyStamp saves the owner’s settings and label in Script Properties. It does not save personalized page images or apply this watermark to downloads.</p>
+      <p><b>Recent activity.</b> HuyStamp stores page views, download requests, denied sign-ins and sharing changes in Google Apps Script Properties. Only the PDF owner can see that file’s reports in HuyStamp. The Superadmin and other script administrators can also access recent logs across all files through the script project.</p>
+      <p><b>View requests.</b> If enabled, the administrator’s account emails the PDF owner the requester’s verified Gmail address and a private review link. Requests are stored in Script Properties. Decisions appear in sharing history. Approval covers just this PDF and does not grant membership or downloads.</p>
+      <p><b>Download emails.</b> If the owner opts in, HuyStamp stores the filename in Script Properties. The administrator’s account emails the PDF owner the filename, viewer’s verified Gmail address and time in UTC. Messages may remain in both accounts. Turning alerts off removes the saved email preference and filename.</p>
+      <p><b>Private archives.</b> HuyStamp saves older records as private JSON files in the PDF owner’s Google Drive. Only the owner has access unless they share those files. Clearing recent history leaves the archives in Drive.</p>
+      <p><b>When records move.</b> HuyStamp checks for records older than 30 days when the owner opens the workspace, opens or refreshes a PDF’s sharing panel, or selects <b>Check archives</b>.</p>
+      <p>For each PDF, older records can move sooner when a log reaches 40 page views, 20 download requests, 20 denied sign-ins or 20 sharing changes. Large entries can trigger earlier archiving. If the owner is away, new entries can replace older ones before they’re archived.</p>
+    </div>
+    <div id="githubRelease">
+      <h3 id="releaseHeading" tabindex="-1">HuyStamp on GitHub</h3>
+      <p><code id="sourceAddress">https://github.com/tranvohuy/HuyStamp</code></p>
+      <p>To run your own copy, clone the repository. You can ask Claude or Codex to follow <code>DEPLOY.md</code> and help you deploy HuyStamp to your Google account using <code>clasp</code>, the command-line tool for Google Apps Script.</p>
+    </div>
+  </div>
+</dialog>

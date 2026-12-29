@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HuyStamp · Sign a PDF</title>
+  <style>/* CSS */
+/* GUIDE STYLES */</style>
+</head>
+<body>
+  <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="nib" viewBox="0 0 24 24"><path d="m3 21 3-12 8-3 4 4-3 8zM3 21l7-7M14 6l3-3 4 4-3 3"/><circle cx="11" cy="13" r="1.6"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v2"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v5q0 2 2 2h12q2 0 2-2v-5"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h5"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M2 7V5a1 1 0 0 1 1-1h6l2 3h10a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1zM2 9h20"/></symbol>
+    <symbol id="aboutIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.3"/></symbol>
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4 2.9q-1 .4-1 2M12 17h.01"/></symbol>
+    <symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+  </svg>
+  <header>
+    <div class="brand"><span><svg><use href="#nib"/></svg></span>HuyStamp</div>
+    <div id="fileInfo" hidden><svg><use href="#file"/></svg>
+      <div class="fileLabel"><strong id="filename"></strong><span id="signedBadge" role="status" hidden>Digitally signed</span></div>
+      <button id="closeFile" title="Close document" aria-label="Close document"><svg><use href="#cross"/></svg></button>
+    </div>
+    <span class="spacer"></span>
+    <span id="private"><svg><use href="#lock"/></svg>Files stay on your device</span>
+    <!-- ADMIN BUTTON -->
+    <button id="security" hidden><svg><use href="#lock"/></svg>Security</button>
+    <button id="keySettings" hidden><svg><use href="#lock"/></svg>Signing key</button>
+    <button id="myFiles" hidden><svg><use href="#file"/></svg>Your files</button>
+    <div class="infoLinks">
+      <button id="helpButton" aria-label="How to use" aria-haspopup="dialog"><svg><use href="#help"/></svg><span>How to use</span></button>
+      <button id="aboutButton" aria-label="About" aria-haspopup="dialog"><svg><use href="#aboutIcon"/></svg><span>About</span></button>
+    </div>
+    <button class="primary" id="download" hidden disabled><svg><use href="#down"/></svg>Download PDF</button>
+  </header>
+  <main id="start">
+    <h1>Sign your PDF</h1>
+    <p class="intro">Place your signature and timestamp anywhere on the page.</p>
+    <div class="drop" id="drop">
+      <svg class="art" aria-hidden="true" viewBox="0 0 240 160" fill="none">
+        <defs>
+          <linearGradient id="sheet" x2=".7" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#f1f6ff"/></linearGradient>
+          <linearGradient id="pen" x2=".9" y2=".3"><stop stop-color="#85b2ff"/><stop offset=".55" stop-color="#4479ff"/><stop offset="1" stop-color="#2356d9"/></linearGradient>
+        </defs>
+        <ellipse cx="122" cy="144" rx="73" ry="6" fill="#d8e4ff" opacity=".6"/>
+        <g stroke-linejoin="round" stroke-linecap="round">
+          <rect x="81" y="26" width="86" height="111" rx="9" fill="#d7e6ff" stroke="#a6c1ff" stroke-width="1.5" transform="rotate(12 124 82)"/>
+          <g transform="rotate(-8 114 78)">
+            <path d="M79 16h56l21 21v93a8 8 0 0 1-8 8H79a8 8 0 0 1-8-8V24a8 8 0 0 1 8-8Z" fill="url(#sheet)" stroke="#8eacf5" stroke-width="1.8"/>
+            <path d="M135 16v14q0 7 7 7h14" fill="#dbe7ff" stroke="#8eacf5" stroke-width="1.8"/>
+            <path d="M87 41h25" stroke="#729bf8" stroke-width="5"/>
+            <path d="M87 57h51M87 67h45M87 77h29M87 118h50" stroke="#cedcfb" stroke-width="3.5"/>
+            <path d="M84 109c18-5 31-25 24-24s-20 27-11 26c5 0 17-18 15-12s-6 15 3 6 2 8 19-2" stroke="#2459dc" stroke-width="2.4"/>
+          </g>
+          <g transform="rotate(40 165 81)" stroke="#2353c1" stroke-width="1.6">
+            <path d="M155 99l10 25 10-25z" fill="#e1edff"/><path d="M165 123v-12" stroke-width="2.2"/><circle cx="165" cy="110" r="1.8" fill="#2353c1"/>
+            <rect x="155" y="32" width="20" height="69" rx="4" fill="url(#pen)"/>
+            <path d="M155 49h20M155 94h20" stroke="#aac9ff" stroke-width="3"/>
+            <path d="M160 38v36" stroke="#a6c8ff" stroke-width="2.5"/>
+          </g>
+          <path d="M47 32v14m-7-7h14M193 100v12m-6-6h12" stroke="#85aafd" stroke-width="3"/>
+          <circle cx="52" cy="111" r="3" fill="#a6c2ff"/><circle cx="184" cy="25" r="3" fill="#c2d6ff"/>
+        </g>
+      </svg>
+      <h2>Drop your PDF here</h2>
+      <p>Unsigned, unlocked PDF · Up to 20 MB</p>
+      <div class="fileActions">
+        <button class="primary" id="open"><svg><use href="#upload"/></svg>Choose PDF</button>
+        <button id="openDrive" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l7 12-4 6H5l-4-6zM8 3l7 12h8m-18 6L16 3M8.5 15H15"/></svg>Google Drive</button>
+      </div>
+      <input id="pdfInput" type="file" accept=".pdf,application/pdf" hidden>
+    </div>
+    <button id="sample"><svg><use href="#file"/></svg>Try a sample PDF<svg><use href="#arrow"/></svg></button>
+  </main>
+  <main id="editor" hidden>
+    <section class="viewer" aria-label="PDF viewer">
+      <div class="toolbar">
+        <button id="back" aria-label="Previous page"><svg style="transform:rotate(180deg)"><use href="#arrow"/></svg></button>
+        <input id="pageNo" type="number" min="1" aria-label="Page number"><span id="count"></span>
+        <button id="next" aria-label="Next page"><svg><use href="#arrow"/></svg></button>
+        <span class="separator"></span>
+        <button id="smaller" aria-label="Zoom out">−</button>
+        <button id="zoom" title="Reset to fit width">100%</button>
+        <button id="larger" aria-label="Zoom in">+</button>
+      </div>
+      <div id="scroll"><div id="stage"><canvas id="page"></canvas><div id="marks"></div></div></div>
+    </section>
+    <aside>
+      <div id="signedSummary" hidden>
+        <h2><svg aria-hidden="true"><use href="#lock"/></svg>Digitally signed</h2>
+        <p id="signedHint"></p>
+      </div>
+      <div id="editingTools">
+      <h2>Signature</h2>
+      <div class="tabs" role="group" aria-label="Signature method">
+        <button data-mode="draw" aria-pressed="true">Draw</button>
+        <button data-mode="type" aria-pressed="false">Type</button>
+        <button data-mode="image" aria-pressed="false">Image</button>
+      </div>
+      <div id="draw" class="pad">
+        <canvas id="ink" width="1200" height="480" aria-label="Draw your signature"></canvas>
+        <span id="hint">Sign here</span>
+      </div>
+      <div id="type" class="pad" hidden>
+        <input id="name" aria-label="Type signature" maxlength="60" placeholder="Your name" autocomplete="off">
+        <canvas id="typed" width="1200" height="270"></canvas>
+      </div>
+      <button id="image" class="pad" hidden>
+        <span id="imageHint">Choose PNG or JPEG · Up to 5 MB</span><img id="photo" alt="Signature" hidden>
+      </button>
+      <input id="imageInput" type="file" accept="image/png,image/jpeg" hidden>
+      <div class="tools">
+        <div id="palette" role="group" aria-label="Ink color">
+          <button aria-label="Black" data-ink="#182234" aria-pressed="true"></button>
+          <button aria-label="Blue" data-ink="#1948bd" aria-pressed="false"></button>
+          <button aria-label="Green" data-ink="#08725e" aria-pressed="false"></button>
+        </div>
+        <button id="clear">Clear</button>
+      </div>
+      <label class="clock"><svg><use href="#time"/></svg>Include timestamp<input type="checkbox" id="stampTime" checked></label>
+      <p class="note">Uses your local time when placed.</p>
+      <button class="primary" id="add" disabled><svg><use href="#plus"/></svg>Add to page</button>
+      <p class="note" id="guide">Add your signature, then drag it into position.</p>
+      <button id="digital" class="outline" hidden><svg><use href="#lock"/></svg>Digitally sign PDF</button>
+      </div>
+      <button id="saveDrive" class="outline" hidden>Save a copy to Drive</button>
+      <button id="editPdf" hidden>Edit PDF</button>
+      <div id="placed" hidden>
+        <label class="size">Signature size<input type="range" id="size" min="8" max="100" aria-label="Signature size"></label>
+        <h3 id="total"></h3>
+        <div id="list"></div>
+      </div>
+    </aside>
+  </main>
+  <!-- GUIDE -->
+  <dialog id="closePrompt">
+    <h2>Close document?</h2>
+    <p id="closeHint"></p>
+    <form method="dialog">
+      <button autofocus>Keep editing</button>
+      <button class="primary" id="discard" value="discard">Close document</button>
+    </form>
+  </dialog>
+  <dialog id="editPrompt" aria-labelledby="editTitle" aria-describedby="editWarning">
+    <h2 id="editTitle">Edit an unsigned copy?</h2>
+    <p id="editWarning">Editing would invalidate the digital signature. Continuing removes it from this tab and keeps your visible marks. Download or save the signed PDF first. Copies you already saved stay signed.</p>
+    <form method="dialog">
+      <button autofocus value="cancel">Cancel</button>
+      <button class="primary" value="edit" id="confirmEdit">Edit unsigned copy</button>
+    </form>
+  </dialog>
+  <dialog id="cloud">
+    <div class="cloudHead"><h2 id="cloudTitle"></h2><button aria-label="Close Drive dialog" id="closeCloud"><svg><use href="#cross"/></svg></button></div>
+    <!-- ADMIN PANEL -->
+    <section id="securityPanel" hidden>
+      <div id="emergencyMount"></div>
+      <div class="cloudHead"><h3>Your shared PDFs</h3><button id="refreshSecurity">Check now</button></div>
+      <p class="note" id="securityStatus" role="status"></p>
+      <p class="note" id="securityClock"></p>
+      <div id="securityRows"></div>
+      <p class="note">Disable sharing before changing an original in Drive. If a missing file is restored, review it in Share &amp; activity before enabling sharing. Replace outdated links after checking the PDF and viewer list.</p>
+    </section>
+    <div id="digitalPanel" hidden>
+      <div id="identitySummary" hidden>
+        <strong id="keyOwner"></strong>
+        <p class="note" id="keyInfo"></p>
+        <details><summary>Certificate fingerprint · SHA-256</summary><code id="fingerprint"></code></details>
+      </div>
+      <p class="note" id="keyAccount"></p>
+      <section id="keyAccess" hidden>
+        <p class="note">To open your signing key, HuyStamp needs permission to read files in your Google Drive.</p>
+        <p class="note">Use the account shown above. If Google asks you to request access to the script project, close the tab. Do not request Editor access.</p>
+        <a id="keyAuthorize" hidden target="_blank" rel="noopener noreferrer">Allow Drive access (opens a new tab)</a>
+        <p class="note">After granting permission, return here and select <b>Check again</b>.</p>
+        <button class="outline" id="retryKeyAccess">Check again</button>
+      </section>
+      <section id="keyActions" hidden>
+        <h3>Manage signing key</h3>
+        <div class="keyChoices">
+          <button class="outline" id="replaceKey">Create new key</button>
+          <button class="outline" id="backupKey">Download backup</button>
+          <button class="outline" id="importDrive">Import from Google Drive</button>
+          <button class="outline" id="importLocal">Import from computer</button>
+        </div>
+        <p class="note">Backups are encrypted. Keep the JSON file private and store your passphrase separately.</p>
+      </section>
+      <button id="keyBack" hidden>← Back to signing key</button>
+      <section id="keyBrowser" aria-label="Choose a signing key from Google Drive" hidden>
+        <form id="keySearchForm" role="search">
+          <input id="keySearch" type="search" maxlength="120" autocomplete="off" placeholder="File name starts with…" aria-label="Search Drive by the start of a file name">
+          <button class="primary">Search</button>
+        </form>
+        <nav class="keyNav" aria-label="Drive folders and recent files">
+          <button id="keyRecent">Recent</button>
+          <button id="keyRoot">My Drive</button>
+          <button id="refreshKeys">Refresh</button>
+        </nav>
+        <div id="keyPath" hidden></div>
+        <p class="note">Choose a private signing key JSON file you own, up to 12 KB. <b>In use</b> marks your current key.</p>
+        <div id="keyEntries" aria-label="Drive results" role="group"></div>
+        <p class="note" id="keyEmpty" role="status" hidden></p>
+        <button id="moreKeys" class="outline" hidden>Load more</button>
+        <button id="keyFromDevice">Import from computer instead</button>
+      </section>
+      <form id="importForm" hidden autocomplete="off">
+        <p class="note">Use an encrypted HuyStamp or Inkstamp signing key JSON file created with this Google account. The passphrase stays in your browser.</p>
+        <label id="localChoice">Key file<input id="localKey" type="file" accept=".json,application/json"></label>
+        <div id="driveChoice" hidden>
+          <strong id="selectedKeyName"></strong>
+          <button type="button" id="changeKeyFile">Choose another file</button>
+        </div>
+        <label>Original passphrase<input type="password" id="importSecret" maxlength="256" autocomplete="off" required></label>
+        <button class="primary">Verify key</button>
+      </form>
+      <section id="keyReview" hidden>
+        <h3 id="reviewSigner"></h3>
+        <p class="note" id="reviewExpiry"></p>
+        <strong>Certificate fingerprint · SHA-256</strong>
+        <code id="reviewFingerprint"></code>
+        <p id="reviewChange" class="note"></p>
+        <button class="primary" id="confirmKey">Use this key</button>
+      </section>
+      <form id="keyForm" hidden autocomplete="off">
+        <label>Signer name<input id="signer" required maxlength="64" autocomplete="off" placeholder="Name to include in the certificate"></label>
+        <p class="note">Your browser creates an RSA key pair. HuyStamp saves <b>HuyStamp signing key.json</b> in <b>your Google Drive</b>. This file contains your public certificate and encrypted private key. Keep it private. Your name and public certificate appear in signed PDFs.</p>
+        <label>New passphrase<input id="newSecret" type="password" autocomplete="new-password" required minlength="15" maxlength="256" placeholder="At least 15 characters"></label>
+        <label>Confirm passphrase<input id="repeatSecret" type="password" autocomplete="new-password" required minlength="15" maxlength="256"></label>
+        <p class="note">Keep your passphrase safe. HuyStamp can’t recover it or restore a deleted key.</p>
+        <button class="primary" id="generateKey">Create key in Drive</button>
+      </form>
+      <p class="note" id="trustNote" hidden>Self-signed certificates let readers check for changes. The signer’s identity is self-declared and may appear untrusted in Acrobat.</p>
+      <form id="signForm" hidden autocomplete="off">
+        <p id="signSummary"></p>
+        <label class="emailOption"><input id="includeSignerEmail" type="checkbox" aria-describedby="signerEmailNote"><span>Include my Gmail address in the signature details</span></label>
+        <p id="signerEmailNote">Anyone with this PDF can read <strong id="signerEmail"></strong> if you include it.</p>
+        <label>Key passphrase<input id="unlockSecret" type="password" autocomplete="off" maxlength="256" required></label>
+        <button class="primary">Sign this PDF</button>
+      </form>
+      <div id="digitalResult" hidden>
+        <strong>Digital signature verified</strong>
+        <p class="note">You can close this dialog. Download PDF and Save signed PDF to Drive keep the digital signature. Save a copy before closing the document or reloading this tab.</p>
+        <button class="primary" id="saveDigital">Save signed PDF to Drive</button>
+        <button class="outline" id="downloadDigital">Download signed PDF</button>
+      </div>
+    </div>
+    <div id="filesPanel" hidden>
+      <form id="searchForm"><input id="query" placeholder="Find a PDF by name" aria-label="Search Drive"><button class="outline">Search</button></form>
+      <div id="ownerTools" hidden>
+        <div class="cloudHead"><button id="refreshFiles">Refresh from Drive</button><button id="checkArchives">Check archives</button></div>
+        <p id="archiveSummary" class="note" role="status"></p>
+      </div>
+      <p class="note" id="account"></p>
+      <div id="files"></div>
+      <button id="more" hidden>Load more</button>
+    </div>
+    <div id="savePanel" hidden>
+      <p>HuyStamp saves a new copy in <b>your Google Drive</b>. Your original stays unchanged. You can share a private preview after saving.</p>
+      <form id="saveForm"><input id="saveName" required maxlength="160" aria-label="PDF file name" aria-describedby="savePreview"><button class="primary">Save to Drive</button></form>
+      <p class="note">HuyStamp adds your local date and time to the filename when you save.</p>
+      <strong id="savePreview"></strong>
+    </div>
+    <div id="accessPanel" hidden>
+      <strong id="savedName"></strong>
+      <p class="note">Invite viewers by Gmail address or enable requests, then send everyone the same link. Viewers start with preview only. You control downloads for each viewer.</p>
+      <form id="grantForm"><input type="email" id="recipient" placeholder="Gmail address" aria-label="Viewer Gmail address" required><button class="primary">Add viewer</button></form>
+      <div id="requestBox">
+        <label><input type="checkbox" id="enableViewRequests" aria-describedby="requestNote">Enable view requests</label>
+        <p id="requestNote">Anyone with the active permanent link and a personal Gmail account can ask to view. The administrator’s account emails you for approval.</p>
+        <div id="viewInbox" hidden>
+          <div class="cloudHead"><h3>View requests</h3><button id="refreshViews" aria-label="Refresh view requests">Refresh</button></div>
+          <div id="pendingViews"></div>
+        </div>
+      </div>
+      <div id="people"></div>
+      <details id="watermarkBox">
+        <summary>Preview watermark <span id="watermarkState">Off</span></summary>
+        <label class="markCheck"><input type="checkbox" id="markEnabled">Show each viewer’s Gmail address</label>
+        <p class="note">Applies to every viewer of this PDF. Screenshots can include their address. The saved PDF and authorized downloads stay unchanged.</p>
+        <div id="markOptions" hidden>
+          <label for="markText">Custom text (optional)</label>
+          <input id="markText" maxlength="48" autocomplete="off" placeholder="Leave blank for no label">
+          <label class="markCheck"><input type="checkbox" id="markTime">Include sign-in time (UTC)</label>
+          <div class="markStyle">
+            <label>Opacity<select id="markOpacity">
+              <option value="12">Light · 12%</option><option value="20">Medium · 20%</option><option value="30">Strong · 30%</option>
+            </select></label>
+            <label>Placement<select id="markPlacement">
+              <option value="repeat">Repeated</option><option value="center">Centered</option>
+            </select></label>
+          </div>
+          <canvas id="markSample" width="1000" height="600" role="img" aria-label="Sample watermark with a fictional viewer address"></canvas>
+          <small>Live sample · Use text every viewer can see. A watermark can be removed.</small>
+        </div>
+        <p id="markStatus" role="status"></p>
+        <div id="markActions" hidden>
+          <button id="saveMark" class="primary">Save watermark</button>
+          <button id="cancelMark">Cancel</button>
+        </div>
+      </details>
+      <p class="note" id="reviewAccess" hidden>Others already have access to this PDF through Google Drive. Remove direct access here or in Google Drive, then select Refresh before adding preview viewers.</p>
+      <div id="protectPanel" hidden>
+        <p class="note">Restrict downloads for existing Google Drive viewers while you review access.</p>
+        <button id="protect" class="outline">Make view-only</button>
+      </div>
+      <div id="sharingBox" hidden>
+        <div id="trackSetup" hidden>
+          <h3 id="setupHeading">One link for this PDF</h3>
+          <p class="note" id="legacyNote" hidden></p>
+          <p class="note">Viewers sign in with Google and can capture visible pages. HuyStamp saves an encrypted preview and a private link file in your Google Drive. Keep the link file private. <span id="relayNote">HuyStamp shares the encrypted preview and any encrypted download copy with the administrator (<span id="relayEmail"></span>).</span></p>
+          <div id="newExpiry"></div>
+          <button class="primary" id="startTrack">Create link</button>
+          <p class="note" id="trackProgress" role="status"></p>
+        </div>
+        <div id="tracking" hidden>
+          <h3 id="linkState">Shared link</h3>
+          <p class="note" id="expires"></p>
+          <div class="fileActions" id="trackRow" hidden>
+            <input id="trackLink" readonly aria-label="Shared link" autocomplete="off">
+            <button id="copyTrack" class="primary">Copy link</button>
+          </div>
+          <p class="note" id="linkWarning" hidden></p>
+          <div class="linkActions">
+            <button id="editExpiry" class="outline">Edit expiration</button>
+            <button id="disableShare">Disable sharing</button>
+          </div>
+          <div id="editLink" hidden>
+            <div id="existingExpiry"></div>
+            <div class="linkActions">
+              <button id="saveLink" class="primary">Save expiration</button>
+              <button id="cancelExpiry">Cancel</button>
+            </div>
+          </div>
+        </div>
+        <div id="expiryOptions">
+          <label><input type="checkbox" id="useExpiry"> Set expiration</label>
+          <div id="expiryDate" hidden>
+            <label for="expiresAt">Expiration date and time (your local time)</label>
+            <input type="datetime-local" id="expiresAt">
+          </div>
+          <small id="noExpiry">No expiration</small>
+        </div>
+        <p class="note">Disable sharing before deleting, replacing or transferring the PDF. Preview and download copies can remain available until the next check. Open Security to check now or retire a missing file’s link.</p>
+        <details id="deleteOptions" hidden>
+          <summary>Delete link</summary>
+          <p class="note">This permanently retires the URL, resets download permissions and moves the preview, private link file and any encrypted download copy to your Drive trash. Your PDF, viewer list and activity history stay in place.</p>
+          <button id="stopTrack" class="outline">Delete link</button>
+        </details>
+      </div>
+      <p class="note" id="archiveNote"></p>
+      <div class="cloudHead"><h3>Page activity</h3><button id="refresh">Refresh</button></div>
+      <p class="note">You’ll see each viewer’s signed-in Gmail address, which pages they display for at least one second and when.</p>
+        <div id="pageEvents"></div>
+        <button id="clearPages" hidden>Clear page history</button>
+      <div class="cloudHead"><h3>Download history</h3><button id="refreshDownloads" aria-label="Refresh download history">Refresh</button></div>
+      <div id="downloadMailBox">
+        <label><input type="checkbox" id="downloadMail" aria-describedby="downloadMailNote">Email me when someone downloads this PDF</label>
+        <p id="downloadMailNote">The administrator’s account sends you the filename, viewer’s Gmail address and time for each Sent request. Turning this on stores the filename in Script Properties.</p>
+        <small id="downloadMailStatus" role="status"></small>
+      </div>
+      <p class="note">Expand a Gmail address to see request times in your local time zone. Sent means HuyStamp released the PDF. It can’t confirm the viewer saved it.</p>
+      <div id="downloadEvents"></div>
+      <button id="clearDownloads" hidden>Clear download history</button>
+      <div class="cloudHead"><h3>Denied attempts</h3><button id="refreshDenied" aria-label="Refresh denied attempts">Refresh</button></div>
+      <p class="note">Up to 40 recent sign-ins that HuyStamp blocked. These attempts didn’t open the PDF.</p>
+      <div id="deniedEvents"></div>
+      <button id="clearDenied" hidden>Clear denied attempts</button>
+      <div class="cloudHead"><h3>Sharing history</h3></div>
+      <p class="note">HuyStamp records access changes. Google Drive views aren’t reported here.</p>
+      <div id="events"></div>
+      <a id="driveLink" target="_blank" rel="noopener noreferrer">Open saved PDF in Google Drive ↗</a>
+    </div>
+    <p class="note" id="cloudStatus" role="status"></p>
+  </dialog>
+  <div id="status" role="status" hidden></div>
+  <script type="module">/* WATERMARK */
+  /* MODULE */
+/* GUIDE LOGIC */
+setupGuide({offline:!hosted});
+</script>
+  <!-- LICENSES -->
+</body>
+</html>
