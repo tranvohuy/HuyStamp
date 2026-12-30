@@ -969,6 +969,15 @@ test('watermark editor and preview personalize both page orientations without ch
   assert.deepEqual(errors,[]);
 });
 
+// The only persistent link is the fixed public source URL in About. No
+// document URL, referrer or preview parameters may appear in that link.
+async function checkViewerLinks(page){
+  assert.deepEqual(await page.locator('a').evaluateAll(links=>links.map(a=>[
+    a.closest('#aboutPanel #githubRelease')?.id,a.href,a.target,a.rel,a.referrerPolicy
+  ])),[['githubRelease','https://github.com/tranvohuy/HuyStamp','_blank','noopener noreferrer','no-referrer']]);
+  assert.equal(await page.locator('img,iframe,object,embed,[download]').count(),0);
+}
+
 test('owner enables PDF download, viewer skips page 2 and owner sees only displayed pages',async t=>{
   const {editor,viewer,files,identity,sent,open,login}=setup();
   const pdf=await PDFDocument.create();
@@ -1074,7 +1083,7 @@ test('owner enables PDF download, viewer skips page 2 and owner sees only displa
   await page.evaluate(()=>window.dispatchEvent(new Event('focus')));
   assert.equal(sent.length,0);
   await page.waitForSelector('#sheet');
-  assert.equal(await page.locator('img,iframe,a,object,embed,[download]').count(),0);
+  await checkViewerLinks(page);
   assert.equal(await page.locator('canvas').count(),1);
   assert.ok(!(await page.content()).includes('drive.google.com'));
   await page.click('#helpButton');
@@ -1104,7 +1113,7 @@ test('owner enables PDF download, viewer skips page 2 and owner sees only displa
   assert.equal(sent.length,1);
   assert.equal(sent.shift().to,manager);
   assert.deepEqual(readFileSync(await download.path()),files[id].blob.getBytes());
-  assert.equal(await page.locator('a,[download]').count(),0);
+  await checkViewerLinks(page);
   await page.screenshot({path:'tmp/member-request-phone.png'});
   await page.click('#helpButton');
   await page.click('#accessTab');
@@ -1186,7 +1195,7 @@ test('owner enables PDF download, viewer skips page 2 and owner sees only displa
   await page.evaluate(()=>window.dispatchEvent(new Event('focus')));
   await page.waitForSelector('#sheet');
   assert.ok(await page.isHidden('#downloadPdf'));
-  assert.equal(await page.locator('a,[download]').count(),0);
+  await checkViewerLinks(page);
   // Exercise the complete request and review flow on a phone, including the emailed deep link.
   await manage();
   await page.waitForSelector('#copyTrack');

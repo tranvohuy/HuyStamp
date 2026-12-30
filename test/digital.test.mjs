@@ -411,6 +411,14 @@ test('browser handles missing access and a failed first read without creating an
   assert.deepEqual(errors,[]);
 });
 
+async function resizeOpenPdf(page,width,height){
+  // The viewer debounces resize and disables controls while redrawing the PDF.
+  const previous=await page.locator('#page').elementHandle();
+  await page.setViewportSize({width,height});
+  await page.waitForFunction(canvas=>!canvas.isConnected,previous);
+  await previous.dispose();
+}
+
 async function downloadPdf(page,selector='#download'){
   const transfer=page.waitForEvent('download');
   await page.click(selector);
@@ -510,14 +518,14 @@ test('approved browser creates an encrypted key, reloads and signs the same PDF 
   assert.ok(await page.isHidden('#placed'));
   assert.ok(await page.isHidden('#add'));
   assert.deepEqual((await downloadPdf(page)).bytes,privatePdf);
-  await page.setViewportSize({width:375,height:812});
+  await resizeOpenPdf(page,375,812);
   await page.waitForSelector('#signedSummary');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.screenshot({path:'tmp/signed-mobile.png'});
   await page.click('#editPdf');
   await page.keyboard.press('Escape');
   assert.deepEqual((await downloadPdf(page)).bytes,privatePdf);
-  await page.setViewportSize({width:1360,height:920});
+  await resizeOpenPdf(page,1360,920);
   await page.click('#editPdf');
   await page.click('#confirmEdit');
   await page.waitForSelector('#editingTools');

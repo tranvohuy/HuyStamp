@@ -141,7 +141,11 @@
       <dt>Superadmin</dt>
       <dd>Runs this installation, signs and shares PDFs, reviews membership requests, revokes membership and monitors storage.</dd>
       <dt>Member</dt>
-      <dd>Signs and shares their own PDFs, manages invitations and reviews activity on those files. Membership requires approval, access to the member’s Google Drive and permission to schedule checks on their shared originals.</dd>
+      <dd>
+        Signs and shares their own PDFs, manages invitations and reviews activity on those files. Membership requires approval and permission for HuyStamp to read files across your Google Drive and schedule checks on shared originals.
+        <p>Only become a member if you <strong>trust</strong> the Superadmin. Each Superadmin deploys and controls their own copy of HuyStamp. Currently, neither HuyStamp nor the Superadmin keeps a separate readable copy of your PDFs. That could change if someone modifies the code, accidentally or intentionally.</p>
+        <p>HuyStamp saves your PDFs and encrypted signing key in your Google Drive. When you share a PDF, the Superadmin can access the encrypted preview and any encrypted download copy. HuyStamp also stores records the Superadmin can access, including your Gmail address, membership status and sharing activity.</p>
+      </dd>
       <dt>Viewer</dt>
       <dd>Signs in with a personal Gmail account and needs an invitation or approval to view a PDF. Access is view-only by default. Only the PDF owner can enable downloads for a specific viewer. Requesting or receiving membership leaves these permissions unchanged.</dd>
     </dl>
@@ -162,7 +166,7 @@
     </div>
     <div id="githubRelease">
       <h3 id="releaseHeading" tabindex="-1">HuyStamp on GitHub</h3>
-      <p><code id="sourceAddress">https://github.com/tranvohuy/HuyStamp</code></p>
+      <p><a id="sourceAddress" href="https://github.com/tranvohuy/HuyStamp" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">github.com/tranvohuy/HuyStamp</a></p>
       <p>To run your own copy, clone the repository. You can ask Claude or Codex to follow <code>DEPLOY.md</code> and help you deploy HuyStamp to your Google account using <code>clasp</code>, the command-line tool for Google Apps Script.</p>
     </div>
   </div>
