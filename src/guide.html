@@ -114,9 +114,9 @@
   </div>
   <div id="aboutPanel" class="guideBody" role="tabpanel" aria-labelledby="aboutTab" tabindex="0" hidden>
     <h2>About HuyStamp</h2>
-    <p>HuyStamp is a free web app built with Google Apps Script. It lets you sign PDFs and share private previews with people you invite. It’s designed for individuals and small groups of trusted signers. <button type="button" id="showRelease" aria-controls="githubRelease">GitHub and deployment</button></p>
+    <p>HuyStamp is a free web app built with Google Apps Script. Sign PDFs, add timestamps and share private previews. <button type="button" id="showRelease" aria-controls="githubRelease">GitHub and deployment</button></p>
     <p class="guideNote">Recommended for up to 3 signers per deployment, including the superadmin and members. Performance may slow as usage grows.</p>
-    <p id="offlineNote" class="guideNote" hidden>This standalone copy supports visible signatures, timestamps and downloads. The Google account features below are available in the hosted app.</p>
+    <p id="offlineNote" class="guideNote" hidden>This offline copy supports visible signatures, timestamps and downloads. Google account features require the hosted app.</p>
     <h3>Roles and access</h3>
     <div id="roleDiagram" role="img" aria-label="The Superadmin deploys HuyStamp. The Superadmin and Members form a trusted group. Members sign, stamp and share PDFs. Both roles share PDFs with Viewers.">
       <div class="roleNode">
@@ -137,37 +137,41 @@
         <span>View shared PDFs</span>
       </div>
     </div>
-    <dl>
-      <dt>Superadmin</dt>
-      <dd>Runs this installation, signs and shares PDFs, reviews membership requests, revokes membership and monitors storage.</dd>
-      <dt>Member</dt>
-      <dd>
-        Signs and shares their own PDFs, manages invitations and reviews activity on those files. Membership requires approval and permission for HuyStamp to read files across your Google Drive and schedule checks on shared originals.
-        <p>Only become a member if you <strong>trust</strong> the Superadmin. Each Superadmin deploys and controls their own copy of HuyStamp. Currently, neither HuyStamp nor the Superadmin keeps a separate readable copy of your PDFs. That could change if someone modifies the code, accidentally or intentionally.</p>
-        <p>HuyStamp saves your PDFs and encrypted signing key in your Google Drive. When you share a PDF, the Superadmin can access the encrypted preview and any encrypted download copy. HuyStamp also stores records the Superadmin can access, including your Gmail address, membership status and sharing activity.</p>
-      </dd>
-      <dt>Viewer</dt>
-      <dd>Signs in with a personal Gmail account and needs an invitation or approval to view a PDF. Access is view-only by default. Only the PDF owner can enable downloads for a specific viewer. Requesting or receiving membership leaves these permissions unchanged.</dd>
-    </dl>
-    <h3>Available now</h3>
-    <p>You can draw, type or upload a signature, place it with a timestamp anywhere on a page, and digitally sign with a self-signed certificate. Each saved PDF in your Google Drive can have one reusable preview link. You choose who can open it and whether it expires.</p>
-    <h3>What the owner can see</h3>
-    <p>The PDF owner sees your verified Gmail address and when you display a page for at least one second. Download history shows the time and outcome of each verified request and recent counts by Gmail address. HuyStamp can’t confirm a file was saved. Blocked sign-ins show the time, reason and verified address when available. Older activity may be archived in the owner’s Drive. A page display doesn’t prove someone read it.</p>
-    <p>Viewing requires no access to the viewer’s Drive or inbox. Anyone who sees a page can capture it. Viewers with download permission can keep a full copy of the PDF.</p>
+    <p>Only become a member if you <strong>trust</strong> the Superadmin. They control this copy of HuyStamp. Members give the app permission to read files across their Google Drive.</p>
+    <p>Viewers sign in with a personal Gmail account. The PDF owner sees their address, page views, denied attempts and download requests. Access is view-only by default.</p>
     <div role="region" aria-labelledby="privacyHeading">
-      <h3 id="privacyHeading">Data storage and privacy</h3>
-      <p><b>Preview watermarks.</b> If enabled, your browser draws your verified Gmail address on every preview page, optionally with the UTC sign-in time and a label. Screenshots and screen sharing may reveal these details. HuyStamp saves the owner’s settings and label in Script Properties. It does not save personalized page images or apply this watermark to downloads.</p>
-      <p><b>Recent activity.</b> HuyStamp stores page views, download requests, denied sign-ins and sharing changes in Google Apps Script Properties. Only the PDF owner can see that file’s reports in HuyStamp. The Superadmin and other script administrators can also access recent logs across all files through the script project.</p>
-      <p><b>View requests.</b> If enabled, the administrator’s account emails the PDF owner the requester’s verified Gmail address and a private review link. Requests are stored in Script Properties. Decisions appear in sharing history. Approval covers just this PDF and does not grant membership or downloads.</p>
-      <p><b>Download emails.</b> If the owner opts in, HuyStamp stores the filename in Script Properties. The administrator’s account emails the PDF owner the filename, viewer’s verified Gmail address and time in UTC. Messages may remain in both accounts. Turning alerts off removes the saved email preference and filename.</p>
-      <p><b>Private archives.</b> HuyStamp saves older records as private JSON files in the PDF owner’s Google Drive. Only the owner has access unless they share those files. Clearing recent history leaves the archives in Drive.</p>
-      <p><b>When records move.</b> HuyStamp checks for records older than 30 days when the owner opens the workspace, opens or refreshes a PDF’s sharing panel, or selects <b>Check archives</b>.</p>
-      <p>For each PDF, older records can move sooner when a log reaches 40 page views, 20 download requests, 20 denied sign-ins or 20 sharing changes. Large entries can trigger earlier archiving. If the owner is away, new entries can replace older ones before they’re archived.</p>
+      <h3 id="privacyHeading">Access and privacy</h3>
+      <details>
+        <summary>Signing and member permissions</summary>
+        <p>The Superadmin manages membership and monitors storage. Members and the Superadmin can sign their own PDFs, manage invitations and review activity.</p>
+        <p>Draw, type or upload a signature, add a timestamp anywhere or sign digitally with a self-signed certificate. Each PDF has one reusable preview link with optional expiration. HuyStamp needs permission to schedule checks on shared originals.</p>
+        <p>Your PDFs and encrypted signing key stay in your Google Drive. The Superadmin can access encrypted previews and download copies, your Gmail address, membership status and sharing activity.</p>
+        <p>Currently, neither HuyStamp nor the Superadmin keeps a separate readable copy of your PDFs. Code changes could alter this accidentally or intentionally.</p>
+      </details>
+      <details>
+        <summary>Viewer access and activity</summary>
+        <p>Viewers need an invitation or approval. Membership doesn’t change file access. Viewing requires no access to your Drive or inbox. Only the PDF owner can enable downloads for each viewer. Anyone can capture a displayed page or keep a downloaded PDF.</p>
+        <p>The owner sees your verified Gmail address and when you display a page for at least one second. This doesn’t prove you read it. Blocked sign-ins show the time, reason and verified address when available.</p>
+        <p>Download history shows the time and outcome of each verified request and recent counts by Gmail address. HuyStamp can’t confirm you saved the file.</p>
+        <p><b>Preview watermarks.</b> Your browser may show your verified Gmail address, UTC sign-in time and a label on each page. Screenshots and screen sharing can reveal them. HuyStamp stores settings and labels in Script Properties. It never saves personalized images or watermarks downloads.</p>
+      </details>
+      <details>
+        <summary>View requests and email alerts</summary>
+        <p><b>View requests.</b> If enabled, the administrator’s account emails the owner your verified Gmail address and a private review link. HuyStamp stores requests in Script Properties and decisions in sharing history. Approval grants preview access to this PDF only.</p>
+        <p><b>Download emails.</b> If enabled, the administrator’s account emails the owner the filename, viewer’s verified Gmail address and time in UTC. Messages may remain in both accounts. Turning alerts off removes the filename and email preference from Script Properties.</p>
+      </details>
+      <details>
+        <summary>Activity logs and archives</summary>
+        <p>HuyStamp stores page views, download requests, denied sign-ins and sharing changes in Google Apps Script Properties. Only the PDF owner sees reports in the app. The Superadmin and other script administrators can access recent logs across all files through the script project.</p>
+        <p>Older records move to private JSON files in the PDF owner’s Google Drive. Only the owner has access unless they share them. Clearing recent history leaves archives intact.</p>
+        <p>HuyStamp checks for records older than 30 days when owners open their workspace, open or refresh a sharing panel, or select <b>Check archives</b>.</p>
+        <p>Archiving can start sooner at 40 page views, 20 download requests, 20 denied sign-ins or 20 sharing changes per PDF, or earlier for large entries. While the owner is away, new entries can replace older ones before archiving.</p>
+      </details>
     </div>
     <div id="githubRelease">
       <h3 id="releaseHeading" tabindex="-1">HuyStamp on GitHub</h3>
       <p><a id="sourceAddress" href="https://github.com/tranvohuy/HuyStamp" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">github.com/tranvohuy/HuyStamp</a></p>
-      <p>To run your own copy, clone the repository. You can ask Claude or Codex to follow <code>DEPLOY.md</code> and help you deploy HuyStamp to your Google account using <code>clasp</code>, the command-line tool for Google Apps Script.</p>
+      <p>To run your own copy, clone the repository and follow <code>DEPLOY.md</code>. Claude or Codex can help you deploy with <code>clasp</code>.</p>
     </div>
   </div>
 </dialog>

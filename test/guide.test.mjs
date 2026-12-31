@@ -30,14 +30,24 @@ test('About and How to use work on phones before Google sign-in and in both work
     await page.getByRole('button',{name:'About',exact:true}).click();
     assert.equal(await page.getAttribute('#aboutTab','aria-selected'),'true');
     assert.ok(await page.isHidden('#howPanel'));
-    assert.deepEqual(await page.locator('#aboutPanel dt').allTextContents(),['Superadmin','Member','Viewer']);
-    const member=page.locator('#aboutPanel dt').filter({hasText:/^Member$/}).locator('+ dd');
-    assert.equal(await member.locator('strong').innerText(),'trust');
-    const memberText=await member.innerText();
-    assert.match(memberText,/trust the Superadmin\. Each Superadmin deploys and controls their own copy of HuyStamp/);
+    const overview=await page.innerText('#aboutPanel');
+    assert.ok(overview.trim().split(/\s+/).length<=180,'Keep the initial overview concise');
+    assert.equal(await page.locator('#aboutPanel > p strong').innerText(),'trust');
+    assert.match(overview,/trust the Superadmin[\s\S]*read files across their Google Drive/);
+    assert.match(overview,/personal Gmail[\s\S]*page views, denied attempts and download requests[\s\S]*view-only by default/);
+    const privacy=page.getByRole('region',{name:'Access and privacy'});
+    const sections=privacy.locator('details');
+    assert.equal(await sections.count(),4);
+    for(const section of await sections.all()){
+      const content=section.locator('p').first();
+      assert.ok(await content.isHidden());
+      await section.locator('summary').click();
+      assert.ok(await content.isVisible());
+    }
+    const memberText=await sections.first().innerText();
     assert.match(memberText,/neither HuyStamp nor the Superadmin keeps a separate readable copy of your PDFs[\s\S]*accidentally or intentionally/);
-    assert.match(memberText,/Superadmin can access the encrypted preview and any encrypted download copy/);
-    assert.match(memberText,/encrypted signing key in your Google Drive/);
+    assert.match(memberText,/Superadmin can access encrypted previews and download copies/);
+    assert.match(memberText,/encrypted signing key stay in your Google Drive/);
     assert.match(memberText,/Superadmin can access[\s\S]*Gmail address, membership status and sharing activity/);
     const diagram=page.getByRole('img',{name:/Superadmin and Members form a trusted group/});
     assert.ok(await diagram.isVisible());
@@ -49,9 +59,7 @@ test('About and How to use work on phones before Google sign-in and in both work
     const about=await page.innerText('#aboutPanel');
     assert.match(about,/HuyStamp is a free web app built with Google Apps Script/);
     assert.ok(about.includes(signerGuidance));
-    assert.match(about,/Available now/);
-    assert.match(about,/personal Gmail/);
-    assert.match(about,/view-only by default/);
+    assert.match(about,/self-signed certificate[\s\S]*reusable preview link with optional expiration/);
     assert.match(about,/View requests[\s\S]*private review link/);
     assert.match(await page.textContent('#viewGuide'),/Request to view[\s\S]+Check access again/);
     assert.match(await page.textContent('#signGuide'),/Enable view requests[\s\S]+Approve[\s\S]+Reject/);
@@ -63,7 +71,6 @@ test('About and How to use work on phones before Google sign-in and in both work
     assert.match(await page.textContent('#viewGuide'),/Download PDF/);
     assert.match(await page.textContent('#signGuide'),/Enable download[\s\S]+Disable download/);
     assert.match(about,/HuyStamp on GitHub/);
-    const privacy=page.getByRole('region',{name:'Data storage and privacy'});
     await privacy.scrollIntoViewIfNeeded();
     const disclosure=await privacy.innerText();
     assert.match(disclosure,/Preview watermarks[\s\S]*verified Gmail address[\s\S]*UTC sign-in time/);
@@ -75,6 +82,7 @@ test('About and How to use work on phones before Google sign-in and in both work
     assert.match(disclosure,/older than 30 days[\s\S]+Check archives/);
     assert.match(disclosure,/40 page views, 20 download requests, 20 denied sign-ins or 20 sharing changes/);
     assert.ok(await privacy.evaluate(el=>el.scrollWidth<=el.clientWidth));
+    for (const section of await sections.all()) await section.locator('summary').click();
     await page.locator('#aboutPanel').evaluate(el=>el.scrollTop=0);
     assert.ok(await page.isHidden('#offlineNote'));
     await page.screenshot({path:'tmp/about-'+role+'.png'});
@@ -84,7 +92,7 @@ test('About and How to use work on phones before Google sign-in and in both work
     assert.equal(page.url(),beforeJump);
     assert.equal(await page.evaluate(()=>document.activeElement.id),'releaseHeading');
     const release=page.locator('#githubRelease');
-    assert.match(await release.innerText(),/HuyStamp on GitHub[\s\S]*clone the repository[\s\S]*Claude or Codex[\s\S]*DEPLOY\.md[\s\S]*clasp/);
+    assert.match(await release.innerText(),/HuyStamp on GitHub[\s\S]*clone the repository[\s\S]*DEPLOY\.md[\s\S]*Claude or Codex[\s\S]*clasp/);
     const repo=release.getByRole('link',{name:'github.com/tranvohuy/HuyStamp'});
     assert.equal(await repo.getAttribute('href'),'https://github.com/tranvohuy/HuyStamp');
     assert.equal(await repo.getAttribute('target'),'_blank');

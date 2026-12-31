@@ -32,9 +32,7 @@
   #roleDiagram .roleNode:not(.viewers){padding:10px 3px}
   #roleDiagram .roleNode span,#roleDiagram .trustLine{font-size:12px}
 }
-#aboutPanel dl{margin:0;font-size:14px}
-#aboutPanel dt{font-weight:600;color:#204ec6}
-#aboutPanel dd{margin:2px 0 11px;color:#445674}
+#aboutPanel details:last-child{margin-bottom:10px}
 #githubRelease{padding:13px 16px;border-radius:10px;background:#f2f5fa;border:1px solid #dce3ef}
 #githubRelease h3{margin-top:0}
 #githubRelease p{margin:0}
